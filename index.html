@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thanh Thuý & Minh Vít — 16.12.2026</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự Lễ Thành Hôn của Thanh Thuý & Minh Vít — Thứ Tư, 16.12.2026." />
+  <meta name="theme-color" content="#2F4A3A" />
+
+  <!-- Ảnh xem trước khi gửi link qua Zalo / Facebook -->
+  <meta property="og:title" content="Thanh Thuý & Minh Vít — Thiệp mời cưới" />
+  <meta property="og:description" content="Thứ Tư, 16 tháng 12 năm 2026 · Thôn 9, xã Chư Krey, Gia Lai" />
+  <meta property="og:image" content="images/og.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- ============ 0. MÀN MỞ THIỆP (PHONG BÌ) ============ -->
+  <div id="gate" class="gate" aria-modal="true" role="dialog">
+    <div class="gate__inner">
+      <p class="gate__eyebrow">Wedding Invitation</p>
+      <div class="envelope" id="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__letter">
+          <p class="letter__small">Thân mời</p>
+          <p class="letter__guest" id="guestName">Quý khách</p>
+          <p class="letter__small">tới dự lễ cưới của</p>
+          <p class="letter__names">Thanh Thuý <span>&</span> Minh Vít</p>
+          <p class="letter__date">16 · 12 · 2026</p>
+        </div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap"></div>
+        <button class="seal" id="openBtn" aria-label="Mở thiệp">
+          <span class="seal__hy">囍</span>
+        </button>
+      </div>
+      <p class="gate__guest">Thân mời <b id="guestGate">Quý khách</b></p>
+      <p class="gate__hint">Chạm vào con dấu để mở thiệp</p>
+    </div>
+  </div>
+
+  <!-- Hiệu ứng lá/cánh hoa rơi -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <main class="card">
+
+    <!-- ============ 1. HERO ============ -->
+    <header class="hero">
+      <div class="photo hero__photo" data-src="images/hero.jpg" data-label="Ảnh chính (ảnh vườn) · dọc 3:4 hoặc 9:16"></div>
+      <div class="hero__shade"></div>
+      <p class="hero__eyebrow">Welcome to our wedding</p>
+      <div class="hero__content">
+        <div class="hero__hy">囍</div>
+        <h1 class="hero__names">
+          <span class="script reveal-write">Thanh Thuý</span>
+          <span class="hero__amp">&</span>
+          <span class="script reveal-write delay">Minh Vít</span>
+        </h1>
+        <p class="hero__date">16 <i>·</i> 12 <i>·</i> 2026</p>
+        <p class="hero__quote">— Love never fails —</p>
+      </div>
+      <a href="#info" class="hero__scroll" aria-label="Cuộn xuống">
+        <span></span>
+      </a>
+    </header>
+
+    <!-- ============ 2. THÔNG TIN LỄ CƯỚI ============ -->
+    <section id="info" class="section">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Thông Tin Lễ Cưới</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="families">
+        <article class="family glass reveal from-left">
+          <p class="family__label">Nhà Gái</p>
+          <p class="family__title">Ông Bà</p>
+          <p class="family__name">Nguyễn Đức Thắng</p>
+          <p class="family__name">Phan Thị Mười</p>
+          <p class="family__addr">Thôn 9, xã Chư Krey, Gia Lai</p>
+        </article>
+        <article class="family glass reveal from-right">
+          <p class="family__label">Nhà Trai</p>
+          <p class="family__title">Ông Bà</p>
+          <p class="family__name">Nguyễn Minh Vương</p>
+          <p class="family__name">Phạm Thị Lan</p>
+          <p class="family__addr">Thôn Tuyết Diêm, xã Vạn Tường, Quảng Ngãi</p>
+        </article>
+      </div>
+
+      <div class="announce reveal">
+        <p class="announce__small">Trân trọng báo tin</p>
+        <p class="announce__big">Lễ Vu Quy của con chúng tôi</p>
+
+        <div class="couple">
+          <div class="couple__person">
+            <div class="photo photo--round" data-src="images/co-dau.jpg" data-label="Cô dâu"></div>
+            <p class="couple__name">Nguyễn Thị Thanh Thuý</p>
+            <p class="couple__role">Thứ Nữ</p>
+          </div>
+          <div class="couple__amp script">&</div>
+          <div class="couple__person">
+            <div class="photo photo--round" data-src="images/chu-re.jpg" data-label="Chú rể"></div>
+            <p class="couple__name">Nguyễn Minh Vít</p>
+            <p class="couple__role">Út Nam</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="datebox reveal">
+        <p class="datebox__label">Hôn lễ được cử hành tại <b>Tư Gia Nhà Gái</b></p>
+        <p class="datebox__label">Vào lúc</p>
+        <p class="datebox__time">09:30</p>
+        <div class="datebox__row">
+          <span>Thứ Tư</span>
+          <strong>16</strong>
+          <span>Tháng 12</span>
+        </div>
+        <p class="datebox__year">2026</p>
+        <p class="datebox__lunar">(Tức ngày 8 tháng 11 năm Bính Ngọ)</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. ALBUM ẢNH ============ -->
+    <section id="album" class="section section--tint">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Album Ảnh</h2>
+        <span class="line"></span>
+      </div>
+      <p class="section__sub reveal">Chạm vào ảnh để xem toàn màn hình</p>
+
+      <div class="gallery" id="gallery">
+        <div class="photo g-item g-tall reveal" data-src="images/album-1.jpg" data-label="Album 1"></div>
+        <div class="photo g-item reveal" data-src="images/album-2.jpg" data-label="Album 2"></div>
+        <div class="photo g-item reveal" data-src="images/album-3.jpg" data-label="Album 3"></div>
+        <div class="photo g-item g-wide reveal" data-src="images/album-4.jpg" data-label="Album 4"></div>
+        <div class="photo g-item reveal" data-src="images/album-5.jpg" data-label="Album 5"></div>
+        <div class="photo g-item g-tall reveal" data-src="images/album-6.jpg" data-label="Album 6"></div>
+        <div class="photo g-item reveal" data-src="images/album-7.jpg" data-label="Album 7"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. TIỆC CƯỚI + ĐẾM NGƯỢC + LỊCH ============ -->
+    <section id="party" class="section">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Thông Tin Tiệc Cưới</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="datebox reveal">
+        <p class="datebox__label">Tiệc cưới sẽ diễn ra vào lúc</p>
+        <p class="datebox__time">11:00</p>
+        <div class="datebox__row">
+          <span>Thứ Tư</span>
+          <strong>16</strong>
+          <span>Tháng 12</span>
+        </div>
+        <p class="datebox__year">2026</p>
+        <p class="datebox__lunar">(Tức ngày 8 tháng 11 năm Bính Ngọ)</p>
+      </div>
+
+      <div class="countdown reveal">
+        <p class="countdown__title">Cùng đếm ngược</p>
+        <div class="countdown__grid" id="countdown">
+          <div class="flip"><span class="flip__num" data-unit="d">00</span><span class="flip__lbl">Ngày</span></div>
+          <div class="flip"><span class="flip__num" data-unit="h">00</span><span class="flip__lbl">Giờ</span></div>
+          <div class="flip"><span class="flip__num" data-unit="m">00</span><span class="flip__lbl">Phút</span></div>
+          <div class="flip"><span class="flip__num" data-unit="s">00</span><span class="flip__lbl">Giây</span></div>
+        </div>
+      </div>
+
+      <div class="calendar glass reveal">
+        <p class="calendar__title">Tháng 12 <span>/</span> 2026</p>
+        <div class="calendar__grid" id="calendar"></div>
+        <div class="calendar__actions">
+          <a class="btn btn--ghost" id="gcalBtn" target="_blank" rel="noopener">＋ Google Calendar</a>
+          <button class="btn btn--ghost" id="icsBtn" type="button">＋ Lịch iPhone</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. XÁC NHẬN THAM DỰ ============ -->
+    <section id="rsvp" class="section section--pine">
+      <div class="section__head section__head--light reveal">
+        <span class="ornament">✦</span>
+        <h2>Xác Nhận Tham Dự</h2>
+        <span class="line"></span>
+      </div>
+      <p class="section__sub section__sub--light reveal">Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi. Xin xác nhận để chúng tôi chuẩn bị chu đáo nhất.</p>
+
+      <form class="rsvp glass glass--dark reveal" id="rsvpForm" novalidate>
+        <label class="field">
+          <span>Tên của bạn *</span>
+          <input type="text" name="name" id="rsvpName" placeholder="Nhập tên của bạn" required />
+        </label>
+
+        <fieldset class="field">
+          <span>Bạn sẽ đến chứ? *</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attend" value="yes" required /><b>Tôi sẽ đến 🥂</b></label>
+            <label class="choice"><input type="radio" name="attend" value="no" /><b>Rất tiếc, tôi không thể đến</b></label>
+          </div>
+        </fieldset>
+
+        <div class="rsvp__more" id="rsvpMore">
+          <label class="field">
+            <span>Số người đi cùng (kể cả bạn)</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Giảm">−</button>
+              <input type="number" name="guests" id="rsvpGuests" value="1" min="1" max="10" readonly />
+              <button type="button" data-step="1" aria-label="Tăng">+</button>
+            </div>
+          </label>
+          <fieldset class="field">
+            <span>Bạn tham dự</span>
+            <div class="choices choices--row">
+              <label class="choice"><input type="checkbox" name="events" value="le" /><b>Lễ 09:30</b></label>
+              <label class="choice"><input type="checkbox" name="events" value="tiec" checked /><b>Tiệc 11:00</b></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <button class="btn btn--gold btn--block" type="submit" id="rsvpSubmit">Gửi xác nhận</button>
+        <p class="rsvp__done" id="rsvpDone" hidden></p>
+      </form>
+    </section>
+
+    <!-- ============ 6. ĐỊA ĐIỂM ============ -->
+    <section id="venue" class="section">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Địa Điểm</h2>
+        <span class="line"></span>
+      </div>
+
+      <div class="venue glass reveal">
+        <p class="venue__tag">Tiệc cưới tổ chức tại</p>
+        <p class="venue__name">Tư Gia Nhà Gái</p>
+        <p class="venue__addr" id="venueAddr">Thôn 9, xã Chư Krey, Gia Lai</p>
+        <div class="venue__map">
+          <iframe
+            title="Bản đồ địa điểm tiệc cưới"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=13.8639785,108.4807017&z=15&output=embed"></iframe>
+        </div>
+        <div class="venue__actions">
+          <a class="btn btn--pine" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=13.8639785,108.4807017">➤ Chỉ đường</a>
+          <button class="btn btn--ghost" type="button" data-copy="Thôn 9, xã Chư Krey, Gia Lai">Sao chép địa chỉ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. SỔ LƯU BÚT ============ -->
+    <section id="wishes" class="section section--tint">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Sổ Lưu Bút</h2>
+        <span class="line"></span>
+      </div>
+      <p class="section__sub reveal">Gửi đôi lời chúc phúc đến cô dâu & chú rể</p>
+
+      <form class="wish-form glass reveal" id="wishForm" novalidate>
+        <input type="text" id="wishName" placeholder="Nhập tên *" maxlength="40" required />
+        <div class="wish-form__area">
+          <textarea id="wishText" rows="3" placeholder="Nhập lời chúc *" maxlength="300" required></textarea>
+          <button type="button" class="magic" id="magicBtn" title="Gợi ý lời chúc">🪄</button>
+        </div>
+        <button class="btn btn--pine btn--block" type="submit">Gửi lời chúc</button>
+      </form>
+
+      <div class="wall" id="wishWall">
+        <div class="wall__track" id="wishTrack"></div>
+      </div>
+      <p class="wall__empty" id="wishEmpty">Chưa có lời chúc nào. Hãy là người đầu tiên!</p>
+    </section>
+
+    <!-- ============ 8. HỘP QUÀ MỪNG ============ -->
+    <section id="gift" class="section">
+      <div class="section__head reveal">
+        <span class="ornament">✦</span>
+        <h2>Hộp Quà Mừng</h2>
+        <span class="line"></span>
+      </div>
+      <p class="section__sub reveal">Nếu không thể đến chung vui, bạn có thể gửi quà mừng qua đây</p>
+
+      <button class="gift-env reveal" id="giftBtn" type="button" aria-label="Mở hộp quà mừng">
+        <span class="gift-env__card gift-env__card--back"><i>囍</i></span>
+        <span class="gift-env__card gift-env__card--front"><i>囍</i></span>
+        <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+      </button>
+      <p class="gift-hint">Nhấn để mở</p>
+    </section>
+
+    <!-- ============ 9. LỜI CẢM ƠN ============ -->
+    <section class="thanks">
+      <div class="photo thanks__photo" data-src="images/thank-you.jpg" data-label="Ảnh lời cảm ơn"></div>
+      <div class="thanks__shade"></div>
+      <div class="thanks__content reveal">
+        <p class="thanks__big">Thank you</p>
+        <p class="thanks__text">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!</p>
+        <p class="thanks__sign script">Thanh Thuý & Minh Vít</p>
+      </div>
+    </section>
+
+    <footer class="footer">Made with ♡ · 16.12.2026</footer>
+  </main>
+
+  <!-- Nút nhạc (đĩa than) -->
+  <button class="music" id="musicBtn" aria-label="Bật/tắt nhạc" hidden>
+    <span class="music__disc"><span class="music__hole"></span></span>
+    <span class="music__note">♪</span>
+  </button>
+  <audio id="bgm" src="music/nhac-nen.mp3" loop preload="none"></audio>
+
+  <!-- Lightbox album -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" data-close aria-label="Đóng">×</button>
+    <button class="lightbox__nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox__stage" id="lbStage"></div>
+    <button class="lightbox__nav next" id="lbNext" aria-label="Ảnh sau">›</button>
+    <p class="lightbox__count" id="lbCount"></p>
+  </div>
+
+  <!-- Modal quà mừng -->
+  <div class="modal" id="giftModal" hidden>
+    <div class="modal__box">
+      <button class="modal__close" data-close aria-label="Đóng">×</button>
+      <h3 class="modal__title">Hộp Quà Mừng</h3>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="bride" role="tab">Cô Dâu</button>
+        <button class="tab" data-tab="groom" role="tab">Chú Rể</button>
+      </div>
+
+      <div class="tabpane is-active" data-pane="bride">
+        <div class="photo qr" data-src="images/qr-co-dau.jpg" data-label="Mã QR cô dâu"></div>
+        <dl class="bank">
+          <div><dt>Ngân hàng</dt><dd>BIDV</dd></div>
+          <div><dt>Số tài khoản</dt><dd>8887541621</dd></div>
+          <div><dt>Chủ tài khoản</dt><dd>Nguyễn Thị Thanh Thuý</dd></div>
+        </dl>
+        <div class="modal__actions">
+          <button class="btn btn--pine" data-copy="8887541621">Sao chép STK</button>
+          <a class="btn btn--ghost" href="images/qr-co-dau.jpg" download>Lưu QR</a>
+        </div>
+      </div>
+
+      <div class="tabpane" data-pane="groom">
+        <div class="photo qr" data-src="images/qr-chu-re.jpg" data-label="Mã QR chú rể"></div>
+        <dl class="bank">
+          <div><dt>Ngân hàng</dt><dd>(đang cập nhật)</dd></div>
+          <div><dt>Số tài khoản</dt><dd>(đang cập nhật)</dd></div>
+          <div><dt>Chủ tài khoản</dt><dd>Nguyễn Minh Vít</dd></div>
+        </dl>
+        <div class="modal__actions">
+          <button class="btn btn--pine" data-copy="">Sao chép STK</button>
+          <a class="btn btn--ghost" href="images/qr-chu-re.jpg" download>Lưu QR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
